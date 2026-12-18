@@ -52,6 +52,7 @@ class Euler():
         ax.legend(loc="upper right")
         ax.set_xlabel("t", fontsize=12) 
         ax.set_ylabel("x(t), y(t)", fontsize=12)
+        ax.set_title(f"Attributes: a={self.a}, b={self.b}, c={self.c}, d={self.d}, T={self.T}, h={self.h}")
 
         plt.show()
 
@@ -65,6 +66,7 @@ class Euler():
 
         ax.set_xlabel("x(t)", fontsize=12) 
         ax.set_ylabel("y(t)", fontsize=12)
+        ax.set_title(f"Attributes: a={self.a}, b={self.b}, c={self.c}, d={self.d}, T={self.T}, h={self.h}")
 
         plt.show()
 
@@ -86,7 +88,7 @@ test3.create_lotka_func()
 test4 = Euler(1, 0.07, 10, 0.4, 10, 0.05, initial_conditions)
 test4.create_lotka_func()
 
-test5 = Euler(1, 0.07, 10, 0.4, 1000, 0.0001, initial_conditions)
+test5 = Euler(1, 0.07, 10, 0.4, 10, 0.06, initial_conditions)
 test5.create_lotka_func()
 
 # Lista som kommer innehålla alla tester (t, U)
@@ -96,10 +98,10 @@ def multi_render(tests: list[tuple[list[float], list[list[float]]]]):
     fig, ax = plt.subplots(nrows=2, ncols=2, figsize=(18, 6))
 
     titles = [
-        "Attribut: a=1, b=0.07, c=10, d=0.4, T=10, h=0.0001",
-        "Attribut: a=1, b=0.07, c=10, d=0.4, T=10, h=0.01",
-        "Attribut: a=1, b=0.07, c=10, d=0.4, T=10, h=0.05",
-        "Attribut: a=1, b=0.07, c=10, d=0.4, T=1000, h=0.0001",
+        "Attributes: a=1, b=0.07, c=10, d=0.4, T=10, h=0.0001",
+        "Attributes: a=1, b=0.07, c=10, d=0.4, T=10, h=0.01",
+        "Attributes: a=1, b=0.07, c=10, d=0.4, T=10, h=0.05",
+        "Attributes: a=1, b=0.07, c=10, d=0.4, T=10, h=0.06",
     ]
 
     for i, test in enumerate(tests):
@@ -123,18 +125,23 @@ def multi_render(tests: list[tuple[list[float], list[list[float]]]]):
 
 multi_render(tests)
 
-# c) 
-
-initial_conditions6 = [0.01,0.01]
-test6 = Euler(1, 1, 1, 1, 10, 0.0001, initial_conditions6)
+test6 = Euler(1, 0.07, 10, 0.4, 1000, 0.0001, initial_conditions)
 test6.create_lotka_func()
 [t6, U6] = test6.explicit_euler()
-test6.render(t6, U6)
 test6.render_phase(U6)
 
-initial_conditions7 = [0.99,1.01]
+# c) Tester för jämviktspunkter
+
+initial_conditions7 = [0.01,0.01]
 test7 = Euler(1, 1, 1, 1, 10, 0.0001, initial_conditions7)
 test7.create_lotka_func()
-t7, U7 = test7.explicit_euler()
+[t7, U7] = test7.explicit_euler()
 test7.render(t7, U7)
 test7.render_phase(U7)
+
+initial_conditions8 = [0.99,1.01]
+test8 = Euler(1, 1, 1, 1, 10, 0.0001, initial_conditions8)
+test8.create_lotka_func()
+[t8, U8] = test8.explicit_euler()
+test8.render(t8, U8)
+test8.render_phase(U8)
